@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: mivra-scout
+Version: 0.1.0
+Summary: A bounded autonomous research agent for one configured topic
+Requires-Python: <3.14,>=3.11
+Requires-Dist: apscheduler<4,>=3.10
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: httpx<1,>=0.27
+Requires-Dist: langgraph<2,>=0.2
+Requires-Dist: pydantic-settings<3,>=2.4
+Requires-Dist: psycopg[binary]<4,>=3.2
+Requires-Dist: sqlalchemy<3,>=2.0
+Requires-Dist: uvicorn[standard]<1,>=0.30
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"

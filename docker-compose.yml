@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scout
+      POSTGRES_PASSWORD: scout
+      POSTGRES_DB: mivra_scout
+    ports: ["5432:5432"]
+    volumes: ["scout_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scout -d mivra_scout"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://scout:scout@db:5432/mivra_scout
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+  scheduler:
+    build: .
+    command: ["python", "-m", "app.scheduler.service"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://scout:scout@db:5432/mivra_scout
+    depends_on:
+      db: {condition: service_healthy}
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://scout:scout@db:5432/mivra_scout
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  scout_pgdata:
+

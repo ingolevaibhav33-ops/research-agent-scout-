@@ -1,0 +1,1 @@
+"""MIVRA Scout application package."""
