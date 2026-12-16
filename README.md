@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MIVRA Scout
 
 MIVRA Scout is a single-topic autonomous research service. It schedules bounded research runs, uses real Tavily web search, validates model-generated findings against retrieved source text, persists reports/history in PostgreSQL, and exposes a small FastAPI interface.
@@ -73,3 +74,6 @@ Unit tests cover planning contracts, deduplication helpers, citation validation,
 - The API currently has no authentication layer and is suitable only for a trusted local/private network. Add deployment authentication and tenant authorization before exposing it publicly.
 - `create_all` supports initial local bootstrap, not schema evolution. Add Alembic migrations, backups, retention/deletion enforcement, API authentication, and operational alerting before a production rollout.
 - Search content retention and provider terms must be reviewed before production use.
+=======
+# research-agent-scout-
+>>>>>>> ba599ac2d16ad36d11d88b645c9588b563fca808
